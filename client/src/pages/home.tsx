@@ -18,6 +18,8 @@ export default function Home() {
     retry: false,
   })
 
+  const typedScanResult = scanResult as any
+
   const handleSearch = (query: string) => {
     setCurrentQuery(query)
     setScanState("loading")
@@ -31,7 +33,7 @@ export default function Home() {
         description: "Failed to retrieve Discord profile information.",
         variant: "destructive",
       })
-    } else if (scanResult) {
+    } else if (typedScanResult) {
       setScanState("results")
     }
   }
@@ -73,8 +75,8 @@ export default function Home() {
           </div>
         )}
 
-        {scanState === "results" && scanResult && (
-          <ResultsDisplay result={scanResult} />
+        {scanState === "results" && typedScanResult && (
+          <ResultsDisplay result={typedScanResult} />
         )}
       </main>
     </div>

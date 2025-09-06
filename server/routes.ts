@@ -73,7 +73,7 @@ async function fetchDiscordUser(query: string) {
           displayName: userData.global_name || userData.display_name || userData.username || query,
           id: userData.id || Math.floor(Math.random() * 1000000000000000000).toString(),
           avatar: userData.avatar ? `https://cdn.discordapp.com/avatars/${userData.id}/${userData.avatar}.png?size=128` : undefined,
-          createdAt: userData.id ? new Date(Number((BigInt(userData.id) >> 22n) + 1420070400000n)).toISOString().split('T')[0] : '2020-01-01'
+          createdAt: userData.id ? new Date(Number((BigInt(userData.id) >> BigInt(22)) + BigInt(1420070400000))).toISOString().split('T')[0] : '2020-01-01'
         };
       }
     } catch (error) {
